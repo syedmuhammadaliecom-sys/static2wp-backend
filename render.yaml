@@ -1,0 +1,11 @@
+services:
+  - type: web
+    name: static2wp-backend
+    env: node
+    buildCommand: npm install
+    startCommand: node server.js
+    envVars:
+      - key: PORT
+        fromService:
+          name: static2wp-backend
+          property: port
